@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    menu_main.xml - menu 3 cham hien trong Toolbar cua MainActivity
+
+    showAsAction="never" nghia la item nay LUON o trong menu 3 cham,
+    khong bao gio hien nhu icon rieng tren Toolbar.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_reset_database"
+        android:title="Reset Database"
+        app:showAsAction="never" />
+
+</menu>

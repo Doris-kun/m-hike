@@ -147,4 +147,49 @@ public class MainActivity extends AppCompatActivity implements HikeAdapter.OnHik
         intent.putExtra(HikeDetailActivity.EXTRA_HIKE_ID, hike.getId());
         startActivity(intent);
     }
+    // ==================== MENU (Reset Database) ====================
+
+    /**
+     * Nap file menu_main.xml vao Toolbar khi Activity duoc tao.
+     * Duoc goi tu dong boi Android.
+     */
+    @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+        return true;
+    }
+
+    /**
+     * Xu ly khi user bam vao 1 item trong menu.
+     */
+    @Override
+    public boolean onOptionsItemSelected(android.view.MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_reset_database) {
+            showResetConfirmation();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    /**
+     * Hien dialog xac nhan truoc khi xoa toan bo data.
+     */
+    private void showResetConfirmation() {
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Reset Database")
+                .setMessage("Are you sure you want to delete ALL hikes and observations?\n\nThis action cannot be undone.")
+                .setPositiveButton("Reset", (dialog, which) -> resetDatabase())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    /**
+     * Xoa toan bo du lieu va refresh list.
+     */
+    private void resetDatabase() {
+        databaseHelper.deleteAllHikes();
+        Toast.makeText(this, "Database reset. All hikes deleted.", Toast.LENGTH_SHORT).show();
+        loadHikes();  // Refresh list -> se hien empty state
+    }
 }
