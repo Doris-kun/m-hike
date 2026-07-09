@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_observation.xml - layout cho 1 dong observation trong list
+
+    Cau truc: CardView chua LinearLayout
+    Hien: noi dung observation (to), thoi gian (nho, italic), comments (neu co)
+-->
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="4dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="4dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Noi dung observation (to nhat) -->
+        <TextView
+            android:id="@+id/textViewObservationContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Observation content"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black" />
+
+        <!-- Thoi gian -->
+        <TextView
+            android:id="@+id/textViewObservationTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Time"
+            android:textSize="14sp"
+            android:textStyle="italic"
+            android:paddingTop="4dp" />
+
+        <!-- Comments (co the trong) -->
+        <TextView
+            android:id="@+id/textViewObservationComments"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Comments"
+            android:textSize="14sp"
+            android:paddingTop="4dp" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

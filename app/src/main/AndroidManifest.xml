@@ -12,6 +12,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MHike">
         <activity
+            android:name=".activities.ObservationDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.AddObservationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.ObservationListActivity"
+            android:exported="false" />
+        <activity
             android:name=".activities.HikeDetailActivity"
             android:exported="false" />
         <activity

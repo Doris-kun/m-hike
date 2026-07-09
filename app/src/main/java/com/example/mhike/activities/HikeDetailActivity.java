@@ -116,9 +116,11 @@ public class HikeDetailActivity extends AppCompatActivity {
 
         buttonDelete.setOnClickListener(v -> showDeleteConfirmation());
 
-        buttonObservations.setOnClickListener(v ->
-                Toast.makeText(this, "Observations feature coming soon", Toast.LENGTH_SHORT).show()
-        );
+        buttonObservations.setOnClickListener(v -> {
+            Intent intent = new Intent(HikeDetailActivity.this, ObservationListActivity.class);
+            intent.putExtra(ObservationListActivity.EXTRA_HIKE_ID, hikeId);
+            startActivity(intent);
+        });
     }
 
     private void showDeleteConfirmation() {
