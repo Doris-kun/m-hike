@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_search.xml - man hinh tim kiem hike
+
+    Cau truc:
+    - Toolbar tren cung ("Search Hikes")
+    - Section Basic Search: 1 EditText theo ten
+    - Toggle chuyen sang Advanced Search
+    - Section Advanced: 3 field them (location, min length, date)
+    - Button "Search"
+    - RecyclerView hien ket qua
+    - TextView "No results" khi khong co ket qua
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".activities.SearchActivity">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarSearch"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:title="Search Hikes"
+        android:titleTextColor="@android:color/white" />
+
+    <!-- Search form (ScrollView de cuon khi mo advanced) -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- BASIC SEARCH -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Basic Search"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:paddingBottom="8dp" />
+
+            <EditText
+                android:id="@+id/editTextSearchName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="Search by hike name"
+                android:inputType="text"
+                android:autofillHints="" />
+
+            <!-- TOGGLE ADVANCED -->
+            <Button
+                android:id="@+id/buttonToggleAdvanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="Show Advanced Search"
+                android:layout_marginTop="8dp" />
+
+            <!-- ADVANCED SEARCH (an mac dinh) -->
+            <LinearLayout
+                android:id="@+id/layoutAdvancedSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:paddingTop="8dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Location"
+                    android:textStyle="bold"
+                    android:paddingTop="8dp" />
+
+                <EditText
+                    android:id="@+id/editTextSearchLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:hint="e.g. Wales, UK"
+                    android:inputType="text"
+                    android:autofillHints="" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Minimum Length (km)"
+                    android:textStyle="bold"
+                    android:paddingTop="12dp" />
+
+                <EditText
+                    android:id="@+id/editTextSearchMinLength"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:hint="e.g. 10.0"
+                    android:inputType="numberDecimal"
+                    android:autofillHints="" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Date"
+                    android:textStyle="bold"
+                    android:paddingTop="12dp" />
+
+                <Button
+                    android:id="@+id/buttonSearchPickDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="Select Date" />
+
+                <TextView
+                    android:id="@+id/textViewSearchDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Any date"
+                    android:textStyle="italic"
+                    android:paddingTop="4dp" />
+            </LinearLayout>
+
+            <!-- SEARCH BUTTON -->
+            <Button
+                android:id="@+id/buttonSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="Search"
+                android:layout_marginTop="16dp" />
+
+            <!-- CLEAR FILTERS -->
+            <Button
+                android:id="@+id/buttonClearFilters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="Clear Filters"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#DDDDDD" />
+
+    <!-- Results header -->
+    <TextView
+        android:id="@+id/textViewResultsHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Search Results"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:padding="12dp" />
+
+    <!-- Results RecyclerView + Empty state -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewSearchResults"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="4dp"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:id="@+id/textViewNoResults"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="No hikes match your search criteria"
+            android:textSize="16sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+</LinearLayout>

@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MHike">
         <activity
+            android:name=".activities.SearchActivity"
+            android:exported="false" />
+        <activity
             android:name=".activities.ObservationDetailActivity"
             android:exported="false" />
         <activity

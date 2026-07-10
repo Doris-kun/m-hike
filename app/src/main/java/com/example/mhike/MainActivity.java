@@ -169,6 +169,12 @@ public class MainActivity extends AppCompatActivity implements HikeAdapter.OnHik
             showResetConfirmation();
             return true;
         }
+        if (id == R.id.action_search) {
+            Intent intent = new Intent(MainActivity.this,
+                    com.example.mhike.activities.SearchActivity.class);
+            startActivity(intent);
+            return true;
+        }
         return super.onOptionsItemSelected(item);
     }
 
