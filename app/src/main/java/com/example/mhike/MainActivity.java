@@ -175,6 +175,12 @@ public class MainActivity extends AppCompatActivity implements HikeAdapter.OnHik
             startActivity(intent);
             return true;
         }
+        if (id == R.id.action_statistics) {
+            Intent intent = new Intent(MainActivity.this,
+                    com.example.mhike.activities.StatisticsActivity.class);
+            startActivity(intent);
+            return true;
+        }
         return super.onOptionsItemSelected(item);
     }
 

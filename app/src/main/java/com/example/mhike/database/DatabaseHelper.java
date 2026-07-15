@@ -423,4 +423,118 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         obs.setComments(cursor.getString(cursor.getColumnIndexOrThrow(COL_OBS_COMMENTS)));
         return obs;
     }
+    // ==================== PHẦN 7: STATISTICS (Feature g) ====================
+
+    /**
+     * Đếm tổng số hike trong database.
+     */
+    public int getTotalHikes() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_HIKES, null);
+        int count = 0;
+        if (cursor.moveToFirst()) {
+            count = cursor.getInt(0);
+        }
+        cursor.close();
+        db.close();
+        return count;
+    }
+
+    /**
+     * Tính tổng quãng đường (km) của tất cả hike.
+     */
+    public double getTotalLength() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT SUM(" + COL_HIKE_LENGTH + ") FROM " + TABLE_HIKES, null);
+        double total = 0;
+        if (cursor.moveToFirst()) {
+            total = cursor.getDouble(0);
+        }
+        cursor.close();
+        db.close();
+        return total;
+    }
+
+    /**
+     * Tính độ dài trung bình mỗi hike.
+     */
+    public double getAverageLength() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT AVG(" + COL_HIKE_LENGTH + ") FROM " + TABLE_HIKES, null);
+        double avg = 0;
+        if (cursor.moveToFirst()) {
+            avg = cursor.getDouble(0);
+        }
+        cursor.close();
+        db.close();
+        return avg;
+    }
+
+    /**
+     * Đếm số hike theo độ khó (Easy/Medium/Hard).
+     */
+    public int getHikeCountByDifficulty(String difficulty) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT COUNT(*) FROM " + TABLE_HIKES + " WHERE " + COL_HIKE_DIFFICULTY + " = ?",
+                new String[]{difficulty});
+        int count = 0;
+        if (cursor.moveToFirst()) {
+            count = cursor.getInt(0);
+        }
+        cursor.close();
+        db.close();
+        return count;
+    }
+
+    /**
+     * Lấy hike dài nhất (trả về tên + độ dài).
+     */
+    public String getLongestHike() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT " + COL_HIKE_NAME + ", " + COL_HIKE_LENGTH +
+                        " FROM " + TABLE_HIKES +
+                        " ORDER BY " + COL_HIKE_LENGTH + " DESC LIMIT 1", null);
+        String result = "N/A";
+        if (cursor.moveToFirst()) {
+            String name = cursor.getString(0);
+            double length = cursor.getDouble(1);
+            result = name + " (" + length + " km)";
+        }
+        cursor.close();
+        db.close();
+        return result;
+    }
+
+    /**
+     * Đếm số hike có bãi đỗ xe.
+     */
+    public int getHikesWithParking() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT COUNT(*) FROM " + TABLE_HIKES + " WHERE " + COL_HIKE_PARKING + " = 1", null);
+        int count = 0;
+        if (cursor.moveToFirst()) {
+            count = cursor.getInt(0);
+        }
+        cursor.close();
+        db.close();
+        return count;
+    }
+
+    /**
+     * Đếm tổng số observations trong toàn database.
+     */
+    public int getTotalObservations() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_OBSERVATIONS, null);
+        int count = 0;
+        if (cursor.moveToFirst()) {
+            count = cursor.getInt(0);
+        }
+        cursor.close();
+        db.close();
+        return count;
+    }
 }
