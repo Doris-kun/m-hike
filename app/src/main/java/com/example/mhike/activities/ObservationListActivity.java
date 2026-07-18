@@ -29,8 +29,8 @@ import java.util.List;
  *
  * Nhan hikeId tu HikeDetailActivity qua Intent.
  * Load tat ca observations cua hike do -> hien qua RecyclerView.
- * FAB "+" -> mo AddObservationActivity (buoc 4.4).
- * Click 1 observation -> mo ObservationDetailActivity (buoc 4.6).
+ * FAB "+" -> mo AddObservationActivity.
+ * Click 1 observation -> mo ObservationDetailActivity de xem/sua/xoa.
  */
 public class ObservationListActivity extends AppCompatActivity implements ObservationAdapter.OnObservationClickListener {
 
@@ -143,7 +143,7 @@ public class ObservationListActivity extends AppCompatActivity implements Observ
 
     /**
      * Duoc goi khi user bam vao 1 observation trong list.
-     * Se mo ObservationDetailActivity (lam o buoc 4.6).
+     * Truyen observationId qua Intent de mo man hinh chi tiet.
      */
     @Override
     public void onObservationClick(Observation observation) {

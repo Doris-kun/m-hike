@@ -30,7 +30,7 @@ import java.util.List;
  * Chuc nang:
  * - Hien thi danh sach tat ca hike tu SQLite database qua RecyclerView
  * - FAB "+" o goc phai duoi de them hike moi
- * - Click 1 hike -> mo man hinh chi tiet (se lam sau)
+ * - Click 1 hike -> mo HikeDetailActivity de xem chi tiet
  * - Empty state "No hikes yet" khi list rong
  *
  * MainActivity implement HikeAdapter.OnHikeClickListener
@@ -139,7 +139,7 @@ public class MainActivity extends AppCompatActivity implements HikeAdapter.OnHik
 
     /**
      * Duoc goi khi user bam vao 1 hike trong list.
-     * Tam thoi hien Toast - se thay bang mo HikeDetailActivity o buoc 3.5.
+     * Truyen hikeId qua Intent va mo man hinh chi tiet.
      */
     @Override
     public void onHikeClick(Hike hike) {
